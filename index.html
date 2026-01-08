@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DX経営簡易診断 | 経営支援サービス</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="page-background"></div>
+
+<div class="container">
+    <div id="inputFormArea">
+        <div class="main-banner">
+            <img src="image_0.png" alt="DX経営簡易診断 バナー">
+        </div>
+        
+        <div class="admin-panel">
+            <button id="downloadCsv" class="btn-secondary">集計データ(CSV)を抽出</button>
+        </div>
+
+        <form id="dxForm">
+            <div class="question-card client-name-card">
+                <label for="clientName" class="question-text">お客様名 / 貴社名</label>
+                <input type="text" id="clientName" name="clientName" placeholder="例：株式会社 〇〇" required>
+            </div>
+
+            <div class="question-card">
+                <p class="question-number">Q1</p>
+                <p class="question-text">紙→デジタル化が進んでいますか</p>
+                <div class="options-group">
+                    <label class="option"><input type="radio" name="q1" value="3" required> <span class="radio-mark"></span> <span class="option-text"><strong>浸透している：</strong>社内の申請書や報告書はすべて電子化されている</span></label>
+                    <label class="option"><input type="radio" name="q1" value="2"> <span class="radio-mark"></span> <span class="option-text"><strong>取り組み中：</strong>一部の帳票は電子化されているが、まだ紙の運用も残っている</span></label>
+                    <label class="option"><input type="radio" name="q1" value="1"> <span class="radio-mark"></span> <span class="option-text"><strong>これから：</strong>ほとんどが紙で運用されており、今後デジタル化を検討している</span></label>
+                </div>
+            </div>
+            
+            <div class="question-card">
+                <p class="question-number">Q2</p>
+                <p class="question-text">業務の一部についてITツールを導入できていますか</p>
+                <div class="options-group">
+                    <label class="option"><input type="radio" name="q2" value="3" required> <span class="radio-mark"></span> <span class="option-text"><strong>浸透している：</strong>営業管理や経理など主要業務でITツールを活用している</span></label>
+                    <label class="option"><input type="radio" name="q2" value="2"> <span class="radio-mark"></span> <span class="option-text"><strong>取り組み中：</strong>一部の業務でITツールを試験導入している</span></label>
+                    <label class="option"><input type="radio" name="q2" value="1"> <span class="radio-mark"></span> <span class="option-text"><strong>これから：</strong>ITツールの導入はこれから検討する段階</span></label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p class="question-number">Q3</p>
+                <p class="question-text">業務を横断したITツール導入ができていますか</p>
+                <div class="options-group">
+                    <label class="option"><input type="radio" name="q3" value="3" required> <span class="radio-mark"></span> <span class="option-text"><strong>浸透している：</strong>複数部門で同じITツールを使い、情報共有ができている</span></label>
+                    <label class="option"><input type="radio" name="q3" value="2"> <span class="radio-mark"></span> <span class="option-text"><strong>取り組み中：</strong>一部部門でツールを導入しているが、全社的な連携はこれから</span></label>
+                    <label class="option"><input type="radio" name="q3" value="1"> <span class="radio-mark"></span> <span class="option-text"><strong>これから：</strong>部門ごとにバラバラの運用で、横断的な導入は未着手</span></label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p class="question-number">Q4</p>
+                <p class="question-text">DX人材の採用・育成・体制づくりができていますか</p>
+                <div class="options-group">
+                    <label class="option"><input type="radio" name="q4" value="3" required> <span class="radio-mark"></span> <span class="option-text"><strong>浸透している：</strong>DX推進担当者や専門人材が社内にいる</span></label>
+                    <label class="option"><input type="radio" name="q4" value="2"> <span class="radio-mark"></span> <span class="option-text"><strong>取り組み中：</strong>DX人材の育成や採用を進めている</span></label>
+                    <label class="option"><input type="radio" name="q4" value="1"> <span class="radio-mark"></span> <span class="option-text"><strong>これから：</strong>DX人材の確保や育成はこれから検討する</span></label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p class="question-number">Q5</p>
+                <p class="question-text">全社連携したデータ収集・利活用ができていますか</p>
+                <div class="options-group">
+                    <label class="option"><input type="radio" name="q5" value="3" required> <span class="radio-mark"></span> <span class="option-text"><strong>浸透している：</strong>全社でデータを収集し、経営判断に活用している</span></label>
+                    <label class="option"><input type="radio" name="q5" value="2"> <span class="radio-mark"></span> <span class="option-text"><strong>取り組み中：</strong>一部のデータは活用しているが、全社的な連携はこれから</span></label>
+                    <label class="option"><input type="radio" name="q5" value="1"> <span class="radio-mark"></span> <span class="option-text"><strong>これから：</strong>データ収集や活用はまだ始めていない</span></label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p class="question-number">Q6</p>
+                <p class="question-text">DX戦略が全社に浸透し、企業文化として根付いていますか</p>
+                <div class="options-group">
+                    <label class="option"><input type="radio" name="q6" value="3" required> <span class="radio-mark"></span> <span class="option-text"><strong>浸透している：</strong>DX推進が企業文化として定着し、全社員が意識している</span></label>
+                    <label class="option"><input type="radio" name="q6" value="2"> <span class="radio-mark"></span> <span class="option-text"><strong>取り組み中：</strong>DX戦略を社内に浸透させるための取り組みを進めている</span></label>
+                    <label class="option"><input type="radio" name="q6" value="1"> <span class="radio-mark"></span> <span class="option-text"><strong>これから：</strong>DX戦略の策定や浸透はこれから</span></label>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">診断結果を表示する</button>
+        </form>
+    </div>
+
+    <div id="resultArea" class="result-box hidden">
+        <div class="result-summary">
+            <img src="image_1.png" alt="評価アイコン" class="result-icon">
+            <h2>DX浸透レベル診断レポート</h2>
+            <div class="client-info">
+                <p><span class="info-label">お客様名</span><span id="resClientName" class="info-value"></span></p>
+                <p><span class="info-label">診断日</span><span id="resDate" class="info-value"></span></p>
+            </div>
+        </div>
+        
+        <div class="chart-wrapper">
+            <div class="chart-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+            <div class="score-panel">
+                <div id="scoreDisplay"></div>
+            </div>
+        </div>
+
+        <div class="level-advice-box">
+            <p id="levelDisplay"></p>
+            <div id="adviceDisplay"></div>
+        </div>
+        
+        <div class="action-buttons">
+            <button onclick="location.reload()" class="btn-primary">トップに戻る</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
